@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杭州电子科技大学校史</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0A2463;
+            --secondary-color: #1E3A5F;
+            --gold-color: #D4AF37;
+            --light-gold: #E8C96A;
+            --text-color: #333;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        body {
+            font-family: 'Noto Serif SC', 'SimSun', serif;
+            min-height: 100vh;
+            background: url('https://ts1.tc.mm.bing.net/th/id/R-C.ead8813be3e1469f5c5ac78e0a95c1ce?rik=%2b1%2fdO48ByFmqmg&riu=http%3a%2f%2f5b0988e595225.cdn.sohucs.com%2fimages%2f20180204%2f61fb0f8799a24507912a8f5c7e51a6a5.jpeg&ehk=FBJFgaBYTTVsKx7uQyHvranMUx4NXaNjKg9P2Po3wnE%3d&risl=&pid=ImgRaw&r=0') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(180deg, rgba(10, 36, 99, 0.15) 0%, transparent 30%),
+                linear-gradient(0deg, rgba(10, 36, 99, 0.2) 0%, transparent 30%),
+                linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            transform: translateY(-100%);
+            transition: transform 0.5s var(--transition-smooth);
+            box-shadow: 0 4px 20px rgba(10, 36, 99, 0.3);
+        }
+
+        .sticky-header.visible {
+            transform: translateY(0);
+        }
+
+        .sticky-header .logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            object-fit: contain;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            animation: logoSpin 0.6s var(--transition-bounce);
+            transition: all 0.5s var(--transition-smooth);
+        }
+
+        @keyframes logoSpin {
+            from {
+                transform: rotate(-180deg) scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: rotate(0deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .sticky-header .title {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            animation: titleSlide 0.5s var(--transition-smooth) 0.1s both;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            padding: 8px 16px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.5s var(--transition-smooth);
+        }
+
+        @keyframes titleSlide {
+            from {
+                transform: translateX(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .hero-header {
+            background: var(--primary-color);
+            padding: 40px 5% 35px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: heroFloat 0.8s var(--transition-smooth) forwards;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        @keyframes heroFloat {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero-logo {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 5px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-logo.playing {
+            animation: cdSpin 8s linear infinite;
+        }
+
+        @keyframes cdSpin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes logoPulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+            }
+            50% {
+                transform: scale(1.05);
+                filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+            }
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .hero-header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            letter-spacing: 4px;
+        }
+
+        .timeline-container {
+            padding: 60px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            left: 27%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg,
+                var(--primary-color) 0%,
+                var(--gold-color) 30%,
+                var(--gold-color) 70%,
+                var(--primary-color) 100%);
+            border-radius: 1px;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+            z-index: 1;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 25px 0;
+            display: flex;
+            align-items: stretch;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInLeft 0.6s var(--transition-smooth) forwards;
+        }
+
+        .timeline-item .left-section {
+            width: 22%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding-right: 15px;
+            padding-top: 8px;
+        }
+
+        .timeline-item .right-section {
+            width: 68%;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding-left: 120px;
+            padding-top: 8px;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.15s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.25s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(6) { animation-delay: 0.35s; }
+        .timeline-item:nth-child(7) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(8) { animation-delay: 0.45s; }
+        .timeline-item:nth-child(9) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(10) { animation-delay: 0.55s; }
+        .timeline-item:nth-child(11) { animation-delay: 0.6s; }
+        .timeline-item:nth-child(12) { animation-delay: 0.65s; }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: calc(27% - 8px);
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, var(--gold-color) 0%, var(--light-gold) 100%);
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 3px var(--primary-color), 0 2px 10px rgba(10, 36, 99, 0.3);
+            z-index: 2;
+            transition: all 0.4s var(--transition-bounce);
+        }
+
+        .timeline-item:hover .timeline-dot {
+            transform: translateY(-50%) scale(1.3);
+            box-shadow: 0 0 0 4px var(--gold-color), 0 4px 15px rgba(212, 175, 55, 0.5);
+        }
+
+        .timeline-item:hover .timeline-year-box {
+            transform: scale(1.08) translateY(-8px);
+            box-shadow: 0 8px 28px rgba(10, 36, 99, 0.35);
+        }
+
+        .timeline-year-box {
+            flex-shrink: 0;
+            width: 105px;
+            height: 105px;
+            background: linear-gradient(145deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 28px;
+            box-shadow: 0 6px 20px rgba(10, 36, 99, 0.25);
+            position: relative;
+            transition: all 0.4s var(--transition-smooth);
+        }
+
+        .timeline-year-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            padding: 2px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.2), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .timeline-item:hover .timeline-year-box {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 0 12px 35px rgba(10, 36, 99, 0.35);
+        }
+
+        .timeline-year {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 26px 32px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 
+                0 8px 32px rgba(10, 36, 99, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            position: relative;
+            transition: all 0.4s var(--transition-smooth);
+            overflow: hidden;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--gold-color) 50%, var(--primary-color) 100%);
+            opacity: 0;
+            transition: opacity 0.4s var(--transition-smooth);
+        }
+
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.15) 0%, transparent 40%),
+                linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 50%, rgba(255,255,255,0.1) 100%);
+            pointer-events: none;
+            transform: rotate(0deg);
+        }
+
+        .timeline-item:hover .timeline-content {
+            transform: translateY(-4px) translateX(3px);
+            box-shadow: 
+                0 16px 45px rgba(10, 36, 99, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .timeline-item:hover .timeline-content::before {
+            opacity: 1;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 6px;
+            transition: all 0.3s var(--transition-smooth);
+        }
+
+        .timeline-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold-color), var(--light-gold));
+            transition: width 0.4s var(--transition-smooth);
+        }
+
+        .timeline-title:hover {
+            color: var(--gold-color);
+            transform: translateX(5px);
+        }
+
+        .timeline-title:hover::after {
+            width: 100%;
+        }
+
+        .timeline-desc {
+            color: #1a1a1a;
+            font-size: 0.95rem;
+            line-height: 1.85;
+            text-align: justify;
+        }
+
+        .timeline-detail {
+            margin-top: 18px;
+            padding: 0;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(245, 247, 249, 0.85) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-left: 3px solid var(--gold-color);
+            box-shadow: 
+                0 4px 20px rgba(10, 36, 99, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8),
+                inset 0 -1px 0 rgba(10, 36, 99, 0.05);
+            position: relative;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.8s var(--transition-smooth);
+        }
+
+        .timeline-detail::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-color), transparent);
+            opacity: 0.6;
+        }
+
+        .timeline-detail.active {
+            max-height: 400px;
+            padding: 18px 20px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .detail-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            transform: translateY(-5px);
+            opacity: 0;
+            transition: all 0.4s var(--transition-smooth) 0.1s;
+        }
+
+        .timeline-detail.active .detail-title {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .detail-title::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: linear-gradient(135deg, var(--gold-color), var(--light-gold));
+            border-radius: 50%;
+            margin-right: 10px;
+            box-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
+        }
+
+        .detail-content {
+            color: #1a1a1a;
+            font-size: 0.88rem;
+            line-height: 1.9;
+            text-align: justify;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: all 0.4s var(--transition-smooth) 0.2s;
+        }
+
+        .timeline-detail.active .detail-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #fff;
+            text-align: center;
+            padding: 28px 5%;
+            margin-top: 50px;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .sticky-header {
+                padding: 10px 20px;
+            }
+
+            .sticky-header .logo {
+                width: 32px;
+                height: 32px;
+            }
+
+            .sticky-header .title {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-header {
+                padding: 60px 5% 45px;
+            }
+
+            .hero-logo {
+                width: 70px;
+                height: 70px;
+            }
+
+            .hero-header h1 {
+                font-size: 1.6rem;
+                letter-spacing: 6px;
+            }
+
+            .hero-header p {
+                font-size: 0.9rem;
+                letter-spacing: 3px;
+            }
+
+            .timeline::after {
+                left: 28px;
+            }
+
+            .timeline-item {
+                padding: 22px 0 22px 75px;
+                flex-direction: column;
+            }
+
+            .timeline-dot {
+                left: 20px;
+                top: 30px;
+                transform: translateY(0);
+            }
+
+            .timeline-item:hover .timeline-dot {
+                transform: scale(1.2) translateY(0);
+            }
+
+            .timeline-year-box {
+                width: 75px;
+                height: 75px;
+                margin-bottom: 16px;
+                margin-right: 0;
+            }
+
+            .timeline-year {
+                font-size: 1.35rem;
+            }
+
+            .timeline-content {
+                padding: 18px 20px;
+            }
+
+            .timeline-title {
+                font-size: 1.05rem;
+            }
+
+            .timeline-title:hover {
+                transform: translateX(3px);
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="sticky-header" id="stickyHeader">
+        <img src="https://cdn.urongda.com//images/normal/medium/hangzhou-dianzi-university-logo-1024px.png" alt="校徽" class="logo">
+        <div class="title">杭州电子科技大学</div>
+    </div>
+
+    <div class="hero-header" id="heroHeader">
+        <div class="hero-content">
+            <img src="https://cdn.urongda.com//images/normal/medium/hangzhou-dianzi-university-logo-1024px.png" alt="校徽" class="hero-logo">
+            <div class="hero-text">
+                <h1>杭州电子科技大学</h1>
+                <p>校史沿革 · 1956-2026</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline-container">
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="left-section">
+                    <div class="timeline-year-box">
+                        <div class="timeline-year">1956</div>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="right-section">
+                    <div class="timeline-content">
+                        <div class="timeline-title">杭州航空工业财经学校</div>
+                        <div class="timeline-desc">学校始创于1956年，初名杭州航空工业财经学校，隶属于第二机械工业部，位于文三路，属于军工事业单位。</div>
+                        <div class="timeline-detail" id="detail1">
+                            <div class="detail-title">历史背景</div>
+                            <div class="detail-content">1956年，正值新中国第一个五年计划实施时期，为适应国防工业发展需要，第二机械工业部在杭州文三路创办了杭州航空工业财经学校。学校主要培养航空工业系统的财经管理人才，校址位于杭州市文三路，占地面积约50亩，初期设有财务会计、计划统计等专业，教职工人数不足百人，学生规模约300人。作为军工事业单位，学校实行军事化管理，为国家航空工业建设培养了第一批专业财经人才。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="left-section">
+                    <div class="timeline-year-box">
+                        <div class="timeline-year">1958</div>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="right-section">
+                    <div class="timeline-content">
+                        <div class="timeline-title">杭州航空工业学校</div>
+                        <div class="timeline-desc">1958年6月改名为杭州航空工业学校，隶属第一机械工业部；同年12月下放归浙江省机械部管辖，更名为浙江电机专科学校。</div>
+                        <div class="timeline-detail" id="detail2">
+                            <div class="detail-title">更名背景</div>
+                            <div class="detail-content">1958年是"大跃进"时期，全国掀起了工业建设高潮。为适应形势发展，杭州航空工业财经学校于6月更名为杭州航空工业学校，隶属关系从第二机械工业部调整为第一机械工业部。同年12月，根据中央"下放管理"的政策，学校划归浙江省机械厅管辖，并再次更名为浙江电机专科学校，开始转向电机制造领域的人才培养，增设了电机制造、电器设备等工科专业。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="left-section">
+                    <div class="timeline-year-box">
+                        <div class="timeline-year">1961</div>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="right-section">
+                    <div class="timeline-content">
+                        <div class="timeline-title">浙江机械工业学校</div>
+                        <div class="timeline-desc">1961年4月更名为浙江机械工业学校，隶属浙江省机械厅，办学方向逐步转向机械工业领域。</div>
+                        <div class="timeline-detail" id="detail3">
+                            <div class="detail-title">发展转型</div>
+                            <div class="detail-content">1961年，国家进入经济调整时期，根据"调整、巩固、充实、提高"的八字方针，浙江电机专科学校于4月更名为浙江机械工业学校。学校进一步明确了为地方机械工业服务的办学方向，专业设置更加贴近机械制造行业需求，开设了机械制造工艺、金属切削机床、工具设计等专业。这一时期，学校规模稳步扩大，教学质量逐步提升，为浙江省机械工业培养了大批技术骨干。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="left-section">
+                    <div class="timeline-year-box">
+                        <div class="timeline-year">1965</div>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="right-section">
+                    <div class="timeline-content">
+                        <div class="timeline-title">杭州无线电工业管理学校</div>
+                        <div class="timeline-desc">1965年1月更名为杭州无线电工业管理学校，隶属第四机械工业部，开始向电子信息领域转型。</div>
+                        <div class="timeline-detail" id="detail4">
+                            <div class="detail-title">战略转型</div>
+                            <div class="detail-content">1965年1月，随着国家电子工业的快速发展，学校再次更名并调整隶属关系，成为隶属于第四机械工业部的杭州无线电工业管理学校。这标志着学校正式向电子信息领域转型，开始培养无线电技术、通信设备等专业人才。学校在这一时期得到了中央部委的重点支持，师资力量和办学条件都得到显著改善，为后续发展奠定了坚实基础。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="left-section">
+                    <div class="timeline-year-box">
+                        <div class="timeline-year">1973</div>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="right-section">
+                    <div class="timeline-content">
+                        <div class="timeline-title">杭州无线电工业学校</div>
+                        <div class="timeline-desc">1973年5月恢复办校，校名为杭州无线电工业学校，与浙江大学签订校区互换协议，迁址文一校区办学。</div>
+                        <div class="timeline-detail" id="detail5">
+                            <div class="detail-title">恢复办学</div>
+                            <div class="detail-content">经过"文化大革命"初期的动荡，1973年5月，第四机械工业部决定恢复学校办学，校名为杭州无线电工业学校。为改善办学条件，学校与浙江大学签订了校区互换协议，将文三路校区与浙江大学的文一校区进行置换，迁址文一校区办学。这次迁址使学校获得了更大的发展空间，校园面积扩大到200余亩，办学规模和教学设施都得到了显著提升。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="left-section">
+                    <div class="timeline-year-box">
+                        <div class="timeline-year">1980</div>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="right-section">
+                    <div class="timeline-content">
+                        <div class="timeline-title">杭州电子工业学院</div>
+                        <div class="timeline-desc">经国务院批准，1980年升格为杭州电子工业学院，成为一所全日制普通高等学校，开启本科教育新篇章。</div>
+                        <div class="timeline-detail" id="detail6">
+                            <div class="detail-title">升格发展</div>
+                            <div class="detail-content">1980年5月，经国务院批准，杭州无线电工业学校正式升格为杭州电子工业学院，成为一所全日制普通高等学校。这是学校发展史上的重要里程碑，标志着学校从中专教育迈入本科教育阶段。学院设立了电子工程、计算机科学、机械工程等多个系部，开设了电子信息工程、通信工程、计算机应用等本科专业，面向全国招生，在校生规模突破2000人。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="left-section">
+                    <div class="timeline-year-box">
+                        <div class="timeline-year">2000</div>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="right-section">
+                    <div class="timeline-content">
+                        <div class="timeline-title">省部共建</div>
+                        <div class="timeline-desc">2000年实行浙江省与信息产业部共建、以浙江省管理为主的办学体制，办学活力进一步增强。</div>
+                        <div class="timeline-detail" id="detail7">
+                            <div class="detail-title">体制创新</div>
+                            <div class="detail-content">2000年，根据国务院关于高校管理体制改革的部署，杭州电子工业学院实行浙江省与信息产业部共建、以浙江省管理为主的办学体制。这一改革激发了学校的办学活力，浙江省加大了对学校的投入，学校抓住机遇加快发展，新增了多个本科专业，科研实力显著增强，开始招收硕士研究生，办学层次进一步提升。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="left-section">
+                    <div class="timeline-year-box">
+                        <div class="timeline-year">2003</div>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="right-section">
+                    <div class="timeline-content">
+                        <div class="timeline-title">院校合并</div>
+                        <div class="timeline-desc">2003年原杭州出版学校整体并入，办学规模扩大，学科专业进一步完善。</div>
+                        <div class="timeline-detail" id="detail8">
+                            <div class="detail-title">资源整合</div>
+                            <div class="detail-content">2003年，为优化浙江省高等教育资源配置，原杭州出版学校整体并入杭州电子工业学院。杭州出版学校创建于1979年，是一所以培养出版印刷专业人才为主的中等专业学校。此次合并使学校办学规模进一步扩大，学科专业更加完善，新增了编辑出版、印刷工程等专业方向，形成了工、文、管多学科协调发展的格局。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="left-section">
+                    <div class="timeline-year-box">
+                        <div class="timeline-year">2004</div>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="right-section">
+                    <div class="timeline-content">
+                        <div class="timeline-title">杭州电子科技大学</div>
+                        <div class="timeline-desc">2004年更名为杭州电子科技大学，开启了建设高水平大学的新篇章，办学层次迈上新台阶。</div>
+                        <div class="timeline-detail" id="detail9">
+                            <div class="detail-title">更名大学</div>
+                            <div class="detail-content">2004年5月，经教育部批准，杭州电子工业学院正式更名为杭州电子科技大学。这标志着学校进入了新的发展阶段，确立了建设高水平教学研究型大学的目标。学校在学科建设、科学研究、人才培养等方面都取得了显著进步，成为浙江省电子信息领域的重要人才培养基地和科技创新平台。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="left-section">
+                    <div class="timeline-year-box">
+                        <div class="timeline-year">2007</div>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="right-section">
+                    <div class="timeline-content">
+                        <div class="timeline-title">省部共建高校</div>
+                        <div class="timeline-desc">2007年成为浙江省与国防科学技术工业委员会共建高校，国防特色进一步彰显。</div>
+                        <div class="timeline-detail" id="detail10">
+                            <div class="detail-title">国防特色</div>
+                            <div class="detail-content">2007年，杭州电子科技大学成为浙江省与国防科学技术工业委员会共建高校，这是对学校国防特色办学传统的肯定。学校充分发挥在电子信息领域的优势，积极承担国防科研任务，在集成电路设计、网络安全、电子对抗等领域取得了多项重要成果，成为省属高校中唯一拥有国防特色重点专业的高校。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="left-section">
+                    <div class="timeline-year-box">
+                        <div class="timeline-year">2015</div>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="right-section">
+                    <div class="timeline-content">
+                        <div class="timeline-title">浙江省重点建设高校</div>
+                        <div class="timeline-desc">2015年被列为浙江省重点建设高校，同年在省内率先成立网络空间安全学院。</div>
+                        <div class="timeline-detail" id="detail11">
+                            <div class="detail-title">重点建设</div>
+                            <div class="detail-content">2015年，杭州电子科技大学被列为浙江省重点建设高校，获得了浙江省的重点支持。同年，学校在省内率先成立网络空间安全学院（与浙江保密学院合署），成为国内较早开展网络空间安全人才培养和科学研究的高校之一。学校在电子科学与技术、计算机科学与技术等学科领域的实力进一步增强，多个学科进入ESI全球排名前列。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="left-section">
+                    <div class="timeline-year-box">
+                        <div class="timeline-year">2023</div>
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+                <div class="right-section">
+                    <div class="timeline-content">
+                        <div class="timeline-title">浙江省高水平大学建设高校</div>
+                        <div class="timeline-desc">2023年被列为浙江省高水平大学建设高校，综合实力稳步提升，办学水平跻身省内前列。</div>
+                        <div class="timeline-detail" id="detail12">
+                            <div class="detail-title">高水平发展</div>
+                            <div class="detail-content">2023年，杭州电子科技大学被列为浙江省高水平大学建设高校，标志着学校进入了更高水平的发展阶段。学校拥有10个一级学科博士点、20个一级学科硕士点，工程学、计算机科学等7个学科进入ESI全球前1%。学校在人才培养、科学研究、社会服务等方面都取得了显著成就，成为浙江省高等教育的重要力量，为国家和地方经济社会发展作出了重要贡献。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>杭州电子科技大学校史</p>
+    </div>
+
+    <script>
+        const stickyHeader = document.getElementById('stickyHeader');
+        const heroHeader = document.getElementById('heroHeader');
+
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return !(rect.bottom < 0 || rect.top > window.innerHeight);
+        }
+
+        window.addEventListener('scroll', function() {
+            const scrollY = window.scrollY;
+            const heroHeight = heroHeader.offsetHeight;
+
+            if (scrollY > heroHeight - 60) {
+                stickyHeader.classList.add('visible');
+            } else {
+                stickyHeader.classList.remove('visible');
+            }
+
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                if (!isElementInViewport(item)) {
+                    const detail = item.querySelector('.timeline-detail.active');
+                    if (detail) {
+                        detail.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('.timeline-content').forEach(content => {
+            const detail = content.querySelector('.timeline-detail');
+            
+            content.addEventListener('mouseenter', function() {
+                detail.classList.add('active');
+            });
+            
+            content.addEventListener('mouseleave', function() {
+                detail.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
